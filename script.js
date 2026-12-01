@@ -32,6 +32,27 @@ const SITE = {
 
   // The photo in the Info section.
   infoPhoto: { src: 'images/foto4.png', alt: 'Portrait behind a fan' },
+
+  units: [
+    {
+      name: 'Unitrans',
+      bubble: 'images/logos/unitrans.png',
+      logo: 'images/logos/Unitrans_Lockup_Color.png',
+      bullets: [
+        'Supporting the public site and employee portal with 21,000+ daily users and 200+ employees',
+        'Improved best accessibility practices to meet federal ADA compliance standards',
+        'Utilizing PostgreSQL for database management and APIs for real-time bus route tracking',
+      ],
+      skills: ['Full-Stack Development', 'Django', 'Python', 'Database Management (SQL)', 'REST APIs'],
+    },
+    {
+      name: 'ASUCD IT',
+      bubble: 'images/logos/IT.png',
+      logo: 'images/logos/IT_Lockup_Color.png',
+      bullets: ['Supporting 8+ ASUCD units and 20,000+ users with hardware and software troubleshooting', 'Managing 700+ devices according to campus security regulations', 'Managing student IT team with training, documentation, and task delegation'],
+      skills: ['Linux System Administraton', 'Amazon Web Services (AWS)', 'Network Security','Access Control','Project Management'],
+    },
+  ],
 };
 
 // ---- Nothing below needs editing ----
@@ -173,3 +194,111 @@ if ('IntersectionObserver' in window) {
 } else {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
+
+// ---- Serving units: bubbles that open a description panel ----
+(function () {
+  const bubbleRow = document.querySelector('[data-unit-bubbles]');
+  const panel = document.querySelector('[data-unit-panel]');
+  const units = SITE.units || [];
+  if (!bubbleRow || !panel || !units.length) return;
+
+  const initials = (name) =>
+    name.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase();
+
+  const buttons = [];
+  let open = -1;
+
+  function makeBubble(u, i) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'unit-bubble';
+    b.setAttribute('aria-label', u.name);
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', 'unit-panel');
+    const fallback = () => b.replaceChildren(document.createTextNode(initials(u.name)));
+    if (u.bubble) {
+      const img = document.createElement('img');
+      img.src = u.bubble;
+      img.alt = '';
+      img.addEventListener('error', fallback);
+      b.append(img);
+    } else {
+      fallback();
+    }
+    b.addEventListener('click', () => select(i));
+    return b;
+  }
+
+  function fillPanel(u) {
+    const side = document.createElement('div');
+    side.className = 'unit-logo';
+    const nameText = () => {
+      const s = document.createElement('span');
+      s.className = 'mono';
+      s.textContent = u.name;
+      return s;
+    };
+    if (u.logo) {
+      const img = document.createElement('img');
+      img.src = u.logo;
+      img.alt = u.name;
+      img.addEventListener('error', () => side.replaceChildren(nameText()));
+      side.append(img);
+    } else {
+      side.append(nameText());
+    }
+
+    const main = document.createElement('div');
+    main.className = 'unit-main';
+    const list = document.createElement('ul');
+    list.className = 'unit-list';
+    (u.bullets || []).forEach((t) => {
+      const li = document.createElement('li');
+      li.textContent = t;
+      list.append(li);
+    });
+    main.append(list);
+
+    if (u.skills && u.skills.length) {
+      const head = document.createElement('p');
+      head.className = 'mono unit-subhead';
+      head.textContent = 'Skills applied';
+      const tags = document.createElement('div');
+      tags.className = 'mono tags';
+      u.skills.forEach((t) => {
+        const sp = document.createElement('span');
+        sp.textContent = t;
+        tags.append(sp);
+      });
+      main.append(head, tags);
+    }
+
+    panel.replaceChildren(side, main);
+    panel.setAttribute('aria-label', u.name);
+  }
+
+  function select(i) {
+    if (open === i) {
+      open = -1;
+      panel.hidden = true;
+    } else {
+      open = i;
+      fillPanel(units[i]);
+      panel.hidden = false;
+      panel.classList.remove('flash');
+      void panel.offsetWidth;          // restart the fade
+      panel.classList.add('flash');
+    }
+    buttons.forEach((b, j) => {
+      const on = j === open;
+      b.classList.toggle('is-open', on);
+      b.setAttribute('aria-expanded', String(on));
+    });
+  }
+
+  units.forEach((u, i) => {
+    const b = makeBubble(u, i);
+    buttons.push(b);
+    bubbleRow.append(b);
+  });
+})();
