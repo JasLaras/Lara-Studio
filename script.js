@@ -89,29 +89,21 @@ const spotifySearch = (query) =>
 if (songLink) songLink.href = spotifySearch(SITE.song);
 
 async function loadNowPlaying() {
-  const { proxyUrl, user, apiKey } = SITE.lastfm;
-  let url = proxyUrl;
-  if (!url && user && apiKey) {
-    url = 'https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&limit=1&format=json'
-      + '&user=' + encodeURIComponent(user)
-      + '&api_key=' + encodeURIComponent(apiKey);
-  }
+  const url = SITE.lastfm && SITE.lastfm.proxyUrl;
   if (!url) return;
   try {
     const res = await fetch(url);
-    if (!res.ok) throw new Error('Last.fm returned ' + res.status);
+    if (!res.ok) throw new Error('Now playing returned ' + res.status);
     const data = await res.json();
-    let track = data.recenttracks && data.recenttracks.track;
-    if (Array.isArray(track)) track = track[0];
-    if (!track) return;
-    const playing = Boolean(track['@attr'] && track['@attr'].nowplaying === 'true');
-    setText('[data-song-label]', playing ? 'Now playing in the studio:' : 'Last played in the studio:');
-    setText('[data-song]', track.name + ' - ' + track.artist['#text']);
-    if (songLink) songLink.href = spotifySearch(track.name + ' ' + track.artist['#text']);
+    if (!data || !data.name) return;
+    setText('[data-song-label]', data.playing ? 'Now playing in the studio:' : 'Last played:');
+    setText('[data-song]', data.name + ' - ' + data.artist);
+    if (songLink) songLink.href = spotifySearch(data.name + ' ' + data.artist);
   } catch (err) {
     // Keep the fallback text from SITE.song.
   }
 }
+
 loadNowPlaying();
 setInterval(loadNowPlaying, 60000);
 
