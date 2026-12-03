@@ -533,3 +533,20 @@ p.body {
   .arrow-bubble, .arrow-bubble svg { transition: none; }
   .thesis-panel.flash { animation: none; }
 }
+
+/* Label centred under the video */
+.thesis-toggle {
+  justify-content: center;
+  text-align: center;
+}
+.thesis-label { text-align: center; }
+
+/* Phone: video runs edge to edge */
+@media (max-width: 600px) {
+  .highlights { max-width: none; }
+  .highlights-video {
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+}
