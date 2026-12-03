@@ -39,8 +39,8 @@ const SITE = {
       bubble: 'images/logos/unitrans.png',
       logo: 'images/logos/Unitrans_Lockup_Color.png',
       bullets: [
-        'Supporting the public site and employee portal with 21,000+ daily users and 200+ employees',
-        'Improved best accessibility practices to meet federal ADA compliance standards',
+        'Maintaining the public website and employee portal with 21,000+ daily users and 200+ employees',
+        'Improved the public site with best accessibility practices to meet federal ADA compliance standards',
         'Utilizing PostgreSQL for database management and APIs for real-time bus route tracking',
       ],
       skills: ['Full-Stack Development', 'Django', 'Python', 'Database Management (SQL)', 'REST APIs'],
