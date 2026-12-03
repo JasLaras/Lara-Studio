@@ -42,13 +42,31 @@
     </div>
   </section>
 
-    <section id="info" class="block">
-    <div class="info-photo" data-info-photo><span class="mono">Info photo</span></div>
-    <div class="body">
-      <p>Jasmine Lara Saldano is a developer and designer working between the Bay and Los Angeles. Lara Studio approaches each project as a conversation between how something works and how it feels, combining code, research, and a collector's eye for detail. The work moves between screens and systems, building websites, interfaces, and small worlds that feel intuitive and lasting.</p>
-      <p>Raised between the Northern Italian province of Padova and Los Angeles County, with Turkish and Mexican roots, Jasmine grew up learning from multiple cultures, and that curiosity shapes the studio's work. She studied mathematics and computational cognitive science at UC Davis and has spent over four years building software. Outside of that, she tinkers, reads, games with friends, and curates personal art projects.</p>
+  <section id="info" class="block info-block">
+  <div class="info-photo" data-info-photo><span class="mono">Info photo</span></div>
+  <div class="body">
+    <p>Jasmine Lara Saldano is a developer and designer working between the Bay and Los Angeles. Lara Studio approaches each project as a conversation between how something works and how it feels, combining code, research, and a collector's eye for detail. The work moves between screens and systems, building websites, interfaces, and small worlds that feel intuitive and lasting.</p>
+    <p>Raised between the Northern Italian province of Padova and Los Angeles County, with Turkish and Mexican roots, Jasmine grew up learning from multiple cultures, and that curiosity shapes the studio's work. She studied mathematics and computational cognitive science at UC Davis and has spent over four years building software. Outside of that, she tinkers, reads, games with friends, and curates personal art projects.</p>
+  </div>
+
+  <div class="highlights">
+    <video class="highlights-video" src="video/lines.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <button class="thesis-toggle" type="button" aria-expanded="false" aria-controls="thesis-panel">
+      <span class="mono thesis-label">Some academic highlights</span>
+      <span class="arrow-bubble" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <div class="thesis-panel" id="thesis-panel" hidden>
+    <div class="thesis-bar">
+      <span class="mono">Thesis</span>
+      <a class="mono" href="thesis/thesis.pdf" target="_blank" rel="noopener">Open in a new tab</a>
     </div>
-  </section>
+    <iframe class="thesis-frame" title="Thesis" data-src="thesis/thesis.pdf#view=FitH"></iframe>
+  </div>
+</section>
 
   <section class="block block-sub">
     <h2 class="mono label">Services</h2>

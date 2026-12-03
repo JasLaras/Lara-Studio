@@ -431,3 +431,106 @@ p.body {
 @media (prefers-reduced-motion: reduce) {
   .row-title { transition: none; }
 }
+
+/* ---- Info: highlights + embedded thesis ---- */
+.info-block { align-items: flex-start; }
+
+.highlights {
+  flex: 1 1 100%;
+  max-width: 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.highlights-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) invert(1) contrast(1.3);  /* black background becomes white, lines stay dark */
+  mix-blend-mode: multiply;                      /* white then disappears into the page colour */
+  cursor: pointer;
+}
+
+.thesis-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.thesis-label { color: var(--muted); transition: color .25s ease; }
+.thesis-toggle:hover .thesis-label,
+.thesis-toggle:focus-visible .thesis-label { color: var(--ink); }
+.thesis-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.arrow-bubble {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.05);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+@media (hover: hover) {
+  .thesis-toggle:hover .arrow-bubble {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.12);
+  }
+}
+.arrow-bubble svg { transition: transform .3s ease; transform: rotate(90deg); }          /* stacked: down */
+.thesis-toggle[aria-expanded="true"] .arrow-bubble svg { transform: rotate(-90deg); }    /* stacked: up */
+
+.thesis-panel {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.thesis-panel[hidden] { display: none; }
+.js .thesis-panel.reveal { opacity: 1; transform: none; transition: none; }
+.thesis-panel.flash { animation: unitIn .35s ease; }
+
+.thesis-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.thesis-bar a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.thesis-bar a:hover { color: var(--ink); }
+
+.thesis-frame {
+  width: 100%;
+  height: min(78vh, 640px);
+  border: 1px solid var(--hairline);
+  background: #fff;
+}
+
+/* Desktop: side by side, arrow points right, then left when open */
+@media (min-width: 1180px) {
+  .info-block { flex-wrap: nowrap; gap: 24px 48px; }
+  .info-block .info-photo { flex: 0 0 200px; }
+  .info-block .body { flex: 1 1 380px; max-width: 520px; }
+  .highlights { flex: 0 0 220px; max-width: none; }
+  .thesis-panel { flex: 1 1 0; }
+
+  .info-block.thesis-open { gap: 24px 32px; }
+  .info-block.thesis-open .info-photo { flex-basis: 160px; }
+  .info-block.thesis-open .body { flex-basis: 320px; }
+  .info-block.thesis-open .highlights { flex-basis: 160px; }
+
+  .arrow-bubble svg { transform: none; }                                              /* right */
+  .thesis-toggle[aria-expanded="true"] .arrow-bubble svg { transform: rotate(180deg); } /* left */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-bubble, .arrow-bubble svg { transition: none; }
+  .thesis-panel.flash { animation: none; }
+}
