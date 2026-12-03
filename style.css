@@ -501,15 +501,38 @@ p.body {
 .js .thesis-panel.reveal { opacity: 1; transform: none; transition: none; }
 .thesis-panel.flash { animation: unitIn .35s ease; }
 
-.thesis-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.thesis-bar a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-.thesis-bar a:hover { color: var(--ink); }
+/* Highlight rows */
+.thesis-panel { gap: 4px; }
 
-.thesis-frame {
-  width: 100%;
-  height: min(78vh, 640px);
-  border: 1px solid var(--hairline);
-  background: #fff;
+.hl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 16px;
+  margin-inline: -16px;          /* keeps the text lined up with the content above */
+  border-radius: 12px;
+  color: var(--ink);
+  transition: background-color .25s ease;
+}
+.hl-title {
+  font-family: var(--font-desc, var(--font-body));
+  font-size: 24px;
+  line-height: 1.2;
+}
+.hl-meta { color: var(--muted); white-space: nowrap; }
+
+a.hl-row:hover,
+a.hl-row:focus-visible {
+  background: rgba(17, 17, 17, 0.06);
+  color: var(--ink);
+}
+a.hl-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.hl-row.is-soon { color: var(--muted); cursor: default; }
+
+@media (max-width: 600px) {
+  .hl-title { font-size: 22px; }
 }
 
 /* Desktop: side by side, arrow points right, then left when open */

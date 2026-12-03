@@ -301,13 +301,12 @@ if (highlightsVideo && window.matchMedia('(prefers-reduced-motion: reduce)').mat
   highlightsVideo.pause();
 }
 
-// ---- Thesis toggle ----
+// ---- Highlights toggle ----
 (function () {
   const btn = document.querySelector('.thesis-toggle');
   const panel = document.getElementById('thesis-panel');
   const block = document.getElementById('info');
   if (!btn || !panel || !block) return;
-  const frame = panel.querySelector('.thesis-frame');
 
   function toggle() {
     const opening = panel.hidden;
@@ -315,12 +314,11 @@ if (highlightsVideo && window.matchMedia('(prefers-reduced-motion: reduce)').mat
     block.classList.toggle('thesis-open', opening);
     btn.setAttribute('aria-expanded', String(opening));
     if (opening) {
-      if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src); // loads the PDF only on first open
       panel.classList.remove('flash'); void panel.offsetWidth; panel.classList.add('flash');
     }
   }
   btn.addEventListener('click', toggle);
 
   const video = document.querySelector('.highlights-video');
-  if (video) video.addEventListener('click', toggle);   // clicking the animation opens it too
+  if (video) video.addEventListener('click', toggle);
 })();
